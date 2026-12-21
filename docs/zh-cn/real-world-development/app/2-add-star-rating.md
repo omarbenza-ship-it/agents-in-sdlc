@@ -3,7 +3,7 @@ title: "第 2 课 - 添加星级评分：快速上手"
 description: "在 GitHub Copilot app 中启动第一个智能体会话，对游戏卡片进行一项小改动，并通过第一个拉取请求合并更改。"
 authors:
   - geektrainer
-lastUpdated: 2026-07-09
+lastUpdated: 2026-10-22
 ---
 
 在上一课中，你浏览了工作区并使用了快速聊天。现在可以启动**智能体会话**，对项目进行第一次更改。此次改动很小：游戏数据中已有星级评分，但主页上的游戏卡片尚未显示。你将要求智能体显示评分、审查更改，并通过第一个拉取请求合并更改。
@@ -31,9 +31,9 @@ Tailspin Toys 中的每款游戏都可以有星级评分，该评分已显示在
 现在启动新会话，探索项目并实现功能。在[上一课][prior-lesson]中，你从 GitHub 存储库添加了项目。接下来为该存储库创建新会话并请求更改。
 
 1. 返回（或打开）GitHub Copilot app。
-2. 选择 **Projects** 旁的 **+**。
-3. 选择 `tailspin-toys` 作为存储库。
-4. 在提示框下方选择 **new working tree** 和 **Interactive** 模式。使用以下提示词请求更改：
+2. 选择侧边栏顶部的 **+** 开始会话。
+3. 选择存储库 `tailspin-toys`。
+4. 选择 **new working tree**，并在提示框下方选择 **Interactive** 模式。使用以下提示词请求更改：
 
     ```plaintext
     Show each game's starRating out of 5 in the game cards on the list page. If the rating is null, show "No rating yet". Keep the card layout as it is, add tests, and run the relevant checks.
@@ -47,7 +47,7 @@ Copilot app 首先创建新的工作树，即项目的隔离副本。随后，�
 
 所有 AI 生成的更改在合并前都应接受审查，即使改动很小。接下来直接在 Copilot app 中探索这些更改。
 
-1. 在应用右上角选择 **Toggle review panel**。差异屏幕会打开，显示 Copilot 所做的所有待处理更改。
+1. 在应用右上角选择 **Toggle review panel**。打开的面板中选择 **Changes**，查看已更改文件及其差异。
 
     ![GitHub Copilot app 顶部工具栏，箭头指向 Create PR 右侧的 Toggle review panel 按钮](../../../_images/app-2-review-panel.png)
 
@@ -72,7 +72,7 @@ Copilot app 首先创建新的工作树，即项目的隔离副本。随后，�
 
 打开浏览器前，先审查智能体的自动化检查结果。确认测试覆盖数值类型的 `starRating` 和 `null` 回退状态。缺少先决条件或跳过检查不算通过；批准安装请求前先审查。
 
-当然，不能只阅读代码就假定它能正常运行。让 Copilot 打开网站，以便检查更新后的 UI。可以让它启动网站，并在浏览器画布中打开。
+不能只阅读代码就假定它能正常运行。让 Copilot 打开网站，以便检查更新后的 UI。可以让它启动网站，并在浏览器画布中打开。
 
 > [!TIP]
 > 画布是 Copilot app 内的交互式小组件。稍后你将探索自定义画布，甚至创建自己的画布；现在先使用内置的浏览器画布。
@@ -97,10 +97,11 @@ Copilot app 首先创建新的工作树，即项目的隔离副本。随后，�
 
 1. 选择右上角的 **Create PR**。
 2. 如果系统提示，请选择 **Sign in with your browser**，并按照提示完成身份验证。
-3. Copilot 开始创建 PR。
-4. 选择聊天上方的 **PR** 气泡，在审查窗格中打开并查看拉取请求。可根据需要在此审查 PR。
-5. 准备好后，选择 **Ready to merge**。
-6. 在新对话框窗口中选择 **Merge pull request**，合并拉取请求。
+3. 如果 Copilot 说明存储库策略要求创建 PR 前必须关联议题，请确认它应遵循该流程。
+4. Copilot 会开始创建 PR。
+5. 选择聊天上方的 **PR** 气泡，在审查面板中打开拉取请求。可根据需要在此查看 PR。
+6. 准备好后，选择 **Ready to merge**。
+7. 在新对话框中选择 **Merge pull request**，合并拉取请求。
 
 ## 总结与后续步骤
 
@@ -120,7 +121,7 @@ Copilot app 首先创建新的工作树，即项目的隔离副本。随后，�
 - [关于 GitHub Copilot app][about-copilot-app]
 - [使用 GitHub Copilot app 管理议题和拉取请求][managing-issues-prs]
 
-[prior-lesson]: ../1-install-copilot-app/#安装并配置-github-copilot-app
+[prior-lesson]: ../1-install-copilot-app/
 [next-lesson]: ../3-agent-modes/
 [agent-sessions]: https://docs.github.com/copilot/how-tos/github-copilot-app/agent-sessions
 [about-copilot-app]: https://docs.github.com/copilot/concepts/agents/github-copilot-app
